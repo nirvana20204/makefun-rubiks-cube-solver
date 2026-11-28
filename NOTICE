@@ -1,0 +1,8 @@
+This entry's cube model (cube.mjs) and the two-phase search it drives (solver.mjs) are derived from cubejs
+1.3.2 (https://github.com/ldez/cubejs), MIT licence:
+
+  Copyright (c) 2013-2017 Petri Lehtinen <petri@digip.org>
+  Copyright (c) 2018 Ludovic Fernandez
+
+The changes here: a twist x flip phase-1 pruning table, phase-1 children visited in rising bound order,
+and a search budget counted in nodes (never the clock). The MIT licence text is in LICENSE.
