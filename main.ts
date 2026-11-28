@@ -14,7 +14,7 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // Search nodes per cube. Ten cubes at this budget take about 20 s of a 60 s wall on one core; the fallback below
 // only runs if the budgeted search returns nothing at all, which no scramble in practice triggers.
 const NODES = 5000000;
-const FALLBACK_NODES = 60000000;
+const FALLBACK_NODES = 15000000;
 
 initTables();
 for (const id of readdirSync(I).sort()) {
