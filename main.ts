@@ -11,16 +11,19 @@ import { initTables, solve } from './solver.mjs';
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Search nodes per cube. The budget is per cube but the run is what the wall measures: 4M a cube is 1.7 s of table
-// building plus about 12 s of search here, and the graded sandbox runs near twice as slow, so the run lands at about
-// half of the 60 s wall. FALLBACK only runs for a cube the sweep left unsolved, which no scramble in practice does.
+// Search nodes per cube. The budget is per cube but the run is what the wall measures: 4.25M a cube is 1.7 s of table
+// building plus about 12.5 s of search here, and the graded sandbox runs near twice as slow, so the run lands at about
+// half of the 60 s wall. Per-cube budgets were measured against a set of allocation policies (see the note below): the
+// length a cube settles at is a step function of its budget, the steps sit anywhere from 7% to 100% of the cube's
+// depth-13 level, and nothing cheap predicts where -- so an even split beats every length-, leaf- or bound-ranked
+// allocation that was tried. FALLBACK only runs for a cube the sweep left unsolved, which no scramble in practice does.
 //
 // POOL is the whole-run deep-search pool: nodes set aside, once the cheap pass is done, for one walk of the phase-1
 // depth-14 level of the cube the cheap pass liked least. That level is where two more moves are (a full sweep of all
 // ten cubes to depth 14 scores 767,232 against 679,844 at depth 13), but it costs 70M nodes -- about 22 s -- for a
 // single cube, and no wall that also has to pay for the depth-13 pass can afford it. Left at zero, and the walk in
 // solve() unused, so a harder graded set cannot spend more than SWEEP a cube.
-const SWEEP = 3750000;
+const SWEEP = 4250000;
 const POOL = 0;
 const FALLBACK = 30000000;
 

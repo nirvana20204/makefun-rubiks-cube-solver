@@ -407,7 +407,7 @@ export function initTables() {
 
 const STRIDE = 16;
 /** Search nodes one cube's phase-1 sweep may spend. Every cube in a set finishes depth 13 well inside it. */
-const SWEEP_BUDGET = 3750000;
+const SWEEP_BUDGET = 4250000;
 
 /**
  * The shortest solution this search finds within `sweepNodes` search nodes: every phase-1 leaf of depth 0..13, kept
@@ -434,6 +434,7 @@ export function solve(cube, { maxLength = 30, sweepNodes = SWEEP_BUDGET, deepNod
   let bestLen = incumbent === null ? maxLength + 1 : incumbent.len;
   let p1Nodes = 0;
   let p2Nodes = 0;
+  let minEst = 255;
   let stop = false;
   let budget = 0;
   let rootNext = NEXT1;
@@ -478,6 +479,7 @@ export function solve(cube, { maxLength = 30, sweepNodes = SWEEP_BUDGET, deepNod
     const cp = rank8(cpW);
     const ep = rank8(epW.subarray(0, 8)) * 24 + rank4(s4);
     const est = d1 + Math.max(T.cpDist[cp], T.epDist[ep]);
+    if (est < minEst) minEst = est;
     if (est >= bestLen) return;
     if (poolN === cap) grow();
     const base = poolN * STRIDE;
@@ -592,5 +594,5 @@ export function solve(cube, { maxLength = 30, sweepNodes = SWEEP_BUDGET, deepNod
     }
     rootNext = NEXT1;
   }
-  return { moves: best, sweepNodes: sweepUsed, deepNodes: deepUsed, p2Nodes, leaves: poolN };
+  return { moves: best, sweepNodes: sweepUsed, deepNodes: deepUsed, p2Nodes, leaves: poolN, minEst };
 }
